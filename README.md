@@ -4,16 +4,16 @@
 
 [![check](https://github.com/thaumapolis/ridgeline/actions/workflows/check.yml/badge.svg)](https://github.com/thaumapolis/ridgeline/actions/workflows/check.yml)
 
-**▶ [Play it now](https://raw.githack.com/thaumapolis/ridgeline/main/index.html)** — no install, no network, nothing to build.
+**▶ [Play it now](https://thaumapolis.github.io/ridgeline/)** — no install, no network, nothing to build.
 
 Climb a hundred-floor tower. One life, one file, no network.
 
-*About that link: it is served by [raw.githack.com](https://raw.githack.com),
-somebody else's server, used here only because this game is one file that asks
-for nothing else. Expect a one-time External Content notice with an **Open the
-page** button, and up to a minute of cache after a push. The artifact is
-[`index.html`](index.html) in this repo — `file://` on a downloaded copy behaves
-identically, so the demo path is convenience, not the source of truth.*
+*About that link: it is served by GitHub Pages from this repository — the same
+deploy that builds the [org front page](https://thaumapolis.github.io/) copies
+the committed [`index.html`](index.html) verbatim, so the link and the artifact
+are one file. That deploy runs on every push to the front page and once a day,
+so a commit from the last few hours can still be behind. `file://` on a
+downloaded copy behaves identically, with or without a network.*
 
 `index.html` is the whole game: all JavaScript, all CSS, and both font faces are
 inlined. It works from `file://`, from an offline copy, and from a sandboxed

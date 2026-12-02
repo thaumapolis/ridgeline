@@ -13,12 +13,14 @@
  *
  * WHAT THIS DOES AND DOES NOT COVER
  *
- * The artifact is served over `https:` by a Playwright route (binding a port is
- * EPERM in this container, so there is no local server to use), which is the
- * shape of the advertised githack preview: an `http:` origin, sandboxed, with Web
- * Storage denied and inline script allowed. That is the context a visitor from
- * this organisation's front page actually lands in, and it is what this test
- * proves.
+  * The artifact is served over `https:` by a Playwright route (binding a port is
+ * EPERM in this container, so there is no local server to use). The frame around
+ * it is deliberately *stricter* than where the game is actually advertised: the
+ * org's Pages preview at https://thaumapolis.github.io/ridgeline/ is a plain
+ * https origin with storage available, while this is the same origin shape with
+ * `sandbox="allow-scripts"`, so Web Storage is denied and only inline script is
+ * allowed. That is the context a Paseo preview or an embedded frame gives you,
+ * and it is the one worth proving because the advertised one is the easy case.
  *
  * It is NOT an opaque origin, and that gap is stated rather than papered over.
  * The opaque-origin case is the `srcdoc`+`file:`-parent shape, and in this
