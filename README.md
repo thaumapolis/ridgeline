@@ -11,8 +11,7 @@ Climb a hundred-floor tower. One life, one file, no network.
 *About that link: it is served by GitHub Pages from this repository — the same
 deploy that builds the [org front page](https://thaumapolis.github.io/) copies
 the committed [`index.html`](index.html) verbatim, so the link and the artifact
-are one file. That deploy runs on every push to the front page and once a day,
-so a commit from the last few hours can still be behind. `file://` on a
+are one file. That deploy runs on every push to the front page  plus a best-effort scheduled run, so the copy on the wall can lag this repository, usually by hours and occasionally longer. `file://` on a
 downloaded copy behaves identically, with or without a network.*
 
 `index.html` is the whole game: all JavaScript, all CSS, and both font faces are
