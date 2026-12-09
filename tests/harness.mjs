@@ -37,11 +37,13 @@ export async function withBrowser(engine, body) {
   } finally {
     // The browser is deliberately left to the process exit rather than closed.
     //
-    // `browser.close()` blocks for 30 s per page in this container for reasons
-    // that are not the app's fault (see knowledge/environment.md), so awaiting it
-    // would spend half a minute per suite buying nothing. Exiting is safe here
-    // because Playwright's driver is a child of this node process and is reaped
-    // with it.
+    // The browser is left to the process exit rather than closed. The note here
+    // once blamed a 30 s `browser.close()` per page in this container; measured
+    // 2026-12-09 (playwright-core 1.63.0) a one-page close took 21 ms on chromium
+    // and 198 ms on firefox, so that figure was not a container property and the
+    // KB entry behind it is gone. Exiting anyway, for the other reason: the
+    // driver keeps the event loop open, and Playwright's driver is a child of
+    // this node process, so it is reaped with it.
     //
     // `process.exit()` rather than relying on the event loop emptying, though:
     // the driver holds the loop open, so a suite that finished its assertions

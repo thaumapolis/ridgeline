@@ -23,11 +23,14 @@
  * and it is the one worth proving because the advertised one is the easy case.
  *
  * It is NOT an opaque origin, and that gap is stated rather than papered over.
- * The opaque-origin case is the `srcdoc`+`file:`-parent shape, and in this
- * container Firefox does not execute inline scripts in such a frame at all (see
- * knowledge/environment.md) — so with the artifact being one inline script, an
- * opaque-origin run cannot be made to execute here, and a test that claimed it
- * would be asserting the absence of a document. What IS verified is that the
+ * An earlier note here claimed Firefox executes no inline script in an opaque
+ * frame, which made the gap untestable and was cited to the knowledge base. That
+ * claim was measured false on 2026-12-09 (firefox 155.0, playwright-core 1.63.0):
+ * inline script runs in a `srcdoc` child and in a `sandbox="allow-scripts"`
+ * child under a `file:` parent alike, and `sandbox` without `allow-same-origin`
+ * is what makes the origin opaque (`contentDocument === null`). So closing this
+ * gap looks cheap — an opaque frame that still runs the artifact — and this test
+ * remains the routed-`https:` half of the story. What IS verified is that the
  * sandbox attribute itself is doing real work: the same frame without
  * `sandbox="allow-scripts"` passes storage through, so removing the attribute
  * turns this test red.
