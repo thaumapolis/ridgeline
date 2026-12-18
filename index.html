@@ -791,9 +791,20 @@ function playerStats({ level, elixirs, plates }) {
 /**
  * Loot rolls for a floor. Kept separate from placement so the simulator can ask
  * "was this floor winnable" without generating a map.
+ *
+ * The declared return type is not decoration: written bare, the array literal is
+ * inferred as `(string | number)[][]`, so the `weight > 0` filter below compares
+ * a `string | number` against a number -- which runs, and which no reader can
+ * tell apart from a sort that meant to compare the kind.
+ *
+ * @returns {Array<[typeof ConsumableKind[keyof typeof ConsumableKind], number]>}
  */
 function lootWeightsForFloor(floor) {
-  return [
+  // Annotated where the literal is written, so each row is checked as a pair:
+  // an entry with the weight first, or with three elements, is a finding here
+  // instead of a row that silently drops out of the roll.
+  /** @type {Array<[typeof ConsumableKind[keyof typeof ConsumableKind], number]>} */
+  const rolls = [
     [ConsumableKind.Potion, 40],
     [ConsumableKind.Torch, floor >= CONSUMABLES[ConsumableKind.Torch].minFloor ? 18 : 0],
     [ConsumableKind.Bomb, floor >= CONSUMABLES[ConsumableKind.Bomb].minFloor ? 14 : 0],
@@ -801,7 +812,8 @@ function lootWeightsForFloor(floor) {
     [ConsumableKind.Elixir, floor >= CONSUMABLES[ConsumableKind.Elixir].minFloor ? 7 : 0],
     [ConsumableKind.Wings, floor >= CONSUMABLES[ConsumableKind.Wings].minFloor ? 4 : 0],
     [ConsumableKind.Shard, floor >= CONSUMABLES[ConsumableKind.Shard].minFloor ? 8 : 0],
-  ].filter(([, weight]) => weight > 0);
+  ];
+  return rolls.filter(([, weight]) => weight > 0);
 }
 
 // How much loot a floor holds. Two things the player can use, plus the floor's
